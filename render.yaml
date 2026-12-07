@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: muse-us-node
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: UUID
+        sync: false
+      - key: WS_PATH
+        value: /ray
